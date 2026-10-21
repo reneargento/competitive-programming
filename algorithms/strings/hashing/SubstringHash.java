@@ -5,7 +5,7 @@ public class SubstringHash {
     private static final long PRIME_NUMBER = 1000000007L;
     private static final int ALPHABET_SIZE = 256;
 
-    public static long getSubstringHash(String string, int startIndex, int endIndex) {
+    private static long getSubstringHash(String string, int startIndex, int endIndex) {
         long[] prefixHash = computePrefixHash(string);
         long[] powers = computePowers(string.length());
         return getHash(prefixHash, powers, startIndex, endIndex);
@@ -29,8 +29,8 @@ public class SubstringHash {
     }
 
     private static long getHash(long[] prefixHash, long[] powers, int left, int right) {
-        return (prefixHash[right]
-                - prefixHash[left] * powers[right - left] % PRIME_NUMBER
+        return (prefixHash[right + 1]
+                - prefixHash[left] * powers[right - left + 1] % PRIME_NUMBER
                 + PRIME_NUMBER) % PRIME_NUMBER;
     }
 

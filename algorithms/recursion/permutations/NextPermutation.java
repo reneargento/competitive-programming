@@ -21,7 +21,7 @@ public class NextPermutation {
 
     // Modifies a permutation to the next permutation (lexicographically greater) or returns null if such permutation
     // does not exist
-    public static Comparable[] nextPermutation(Comparable[] permutation) {
+    private static Comparable[] nextPermutation(Comparable[] permutation) {
         // 1. Find the largest k, such that permutation[k] < permutation[k + 1]
         int first = getFirstIndexToSwap(permutation);
         if (first == -1) {
@@ -47,7 +47,7 @@ public class NextPermutation {
 
     // Finds the largest k, that permutation[k] < permutation[k + 1]
     // If no such k exists (there is not greater permutation), return -1
-    private static int getFirstIndexToSwap(Comparable[] permutation ) {
+    private static int getFirstIndexToSwap(Comparable[] permutation) {
         for (int i = permutation.length - 2; i >= 0; --i) {
             if (permutation[i].compareTo(permutation[i + 1]) < 0) {
                 return i;
