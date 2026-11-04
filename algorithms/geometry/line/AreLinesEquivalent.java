@@ -15,5 +15,4 @@ public class AreLinesEquivalent {
                 && Math.abs(line1.b - line2.b) < EPSILON
                 && Math.abs(line1.c - line2.c) < EPSILON;
     }
-
 }

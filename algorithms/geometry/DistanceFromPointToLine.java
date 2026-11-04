@@ -36,7 +36,6 @@ public class DistanceFromPointToLine {
                 + x2 * y1
                 - y2 * x1 );
         double denominator = Math.sqrt(Math.pow(y2 - y1, 2) + Math.pow(x2 - x1, 2));
-
         return numerator / denominator;
     }
 }

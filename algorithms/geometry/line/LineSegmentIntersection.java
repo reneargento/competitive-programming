@@ -15,11 +15,11 @@ public class LineSegmentIntersection {
         }
     }
 
-    public class Line {
+    public class LineSegment {
         public Point start, end;
         public double slope, yIntercept;
 
-        public Line(Point start, Point end) {
+        public LineSegment(Point start, Point end) {
             this.start = start;
             this.end = end;
 
@@ -44,24 +44,11 @@ public class LineSegmentIntersection {
         }
     }
 
-    // Checks if middle is between start and end
-    private boolean isBetween(double start, double middle, double end) {
-        if (start > end) {
-            return end <= middle && middle <= start;
-        } else {
-            return start <= middle && middle <= end;
-        }
-    }
-
-    private boolean isBetween(Point start, Point middle, Point end) {
-        return isBetween(start.x, middle.x, end.x) && isBetween(start.y, middle.y, end.y);
-    }
-
     // O(1) runtime
     // O(1) space
     public Point intersection(Point start1, Point end1, Point start2, Point end2) {
-        Line line1 = new Line(start1, end1);
-        Line line2 = new Line(start2, end2);
+        LineSegment line1 = new LineSegment(start1, end1);
+        LineSegment line2 = new LineSegment(start2, end2);
 
         // Parallel lines only intercept if they have the same y-intercept (are the same line) and if the start or
         // the end of one line is within the other line.
@@ -95,4 +82,16 @@ public class LineSegmentIntersection {
         return null;
     }
 
+    // Checks if middle is between start and end
+    private boolean isBetween(double start, double middle, double end) {
+        if (start > end) {
+            return end <= middle && middle <= start;
+        } else {
+            return start <= middle && middle <= end;
+        }
+    }
+
+    private boolean isBetween(Point start, Point middle, Point end) {
+        return isBetween(start.x, middle.x, end.x) && isBetween(start.y, middle.y, end.y);
+    }
 }

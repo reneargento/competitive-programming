@@ -18,5 +18,4 @@ public class IsCollinear {
         double crossProduct = CrossProduct.crossProduct(pointToLinePoint1Vector, pointToLinePoint2Vector);
         return Math.abs(crossProduct) < EPSILON;
     }
-
 }

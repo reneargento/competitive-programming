@@ -11,6 +11,7 @@ public class CountPalindromicSubstrings {
 
     private static int countPalindromicSubstrings(String string) {
         int palindromicCount = 0;
+        // dp[start index][end index] = number of palindromic substrings in the [start ... end] range
         int[][] dp = new int[string.length()][string.length()];
         for (int[] values : dp) {
             Arrays.fill(values, -1);

@@ -30,8 +30,6 @@ public class DistanceFromPointToLineSegment {
             // Closer to lineSegmentPoint2
             return DistanceBetweenPoints.distanceBetweenPoints(point, lineSegmentPoint2);
         }
-
         return DistanceFromPointToLine.distanceFromPointToLine(point, lineSegmentPoint1, lineSegmentPoint2);
     }
-
 }

@@ -30,7 +30,6 @@ public class LinesIntersection {
         } else {
             pointY = -(line2.a * pointX + line2.c);
         }
-
         return new Point(pointX, pointY);
     }
 
@@ -38,5 +37,4 @@ public class LinesIntersection {
         return Math.abs(line1.a - line2.a) < EPSILON
                 && Math.abs(line1.b - line2.b) < EPSILON;
     }
-
 }

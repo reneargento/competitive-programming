@@ -26,8 +26,6 @@ public class LineGivenTwoPoints {
             b = 1;
             c = -(a * point1.x) - point1.y;
         }
-
         return new Line(a, b, c);
     }
-
 }

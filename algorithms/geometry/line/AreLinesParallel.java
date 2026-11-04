@@ -14,5 +14,4 @@ public class AreLinesParallel {
         return Math.abs(line1.a - line2.a) < EPSILON
                 && Math.abs(line1.b - line2.b) < EPSILON;
     }
-
 }
