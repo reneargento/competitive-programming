@@ -55,5 +55,4 @@ public class InscribedCircle {
         // Return the intersection of 2 bisectors
         return LinesIntersection.intersection(line1, line2);
     }
-
 }

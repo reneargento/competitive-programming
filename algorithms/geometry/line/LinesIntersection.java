@@ -34,7 +34,7 @@ public class LinesIntersection {
     }
 
     public static boolean areLinesParallel(Line line1, Line line2) {
-        return Math.abs(line1.a - line2.a) < EPSILON
-                && Math.abs(line1.b - line2.b) < EPSILON;
+        return Math.abs(line1.a * line2.b
+                - line2.a * line1.b) < EPSILON;
     }
 }

@@ -11,12 +11,9 @@ public class PolygonPerimeter {
     // Assumption: first and last points are the same.
     public static double perimeter(Point[] points) {
         double perimeter = 0;
-
         for (int i = 0; i < points.length - 1; i++) {
             perimeter += DistanceBetweenPoints.distanceBetweenPoints(points[i], points[i + 1]);
         }
-
         return perimeter;
     }
-
 }

@@ -1,4 +1,4 @@
-package algorithms.geometry.rectangle;
+package algorithms.geometry.quadrilateral.rectangle;
 
 /**
  * Created by Rene Argento on 13/02/22.

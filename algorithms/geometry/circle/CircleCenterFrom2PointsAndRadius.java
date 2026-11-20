@@ -11,8 +11,11 @@ public class CircleCenterFrom2PointsAndRadius {
 
     // There are 2 possible circle centers
     public static Point[] circleCenterFrom2PointsAndRadius(Point point1, Point point2, double radius) {
-        double distanceBetweenPoints = Math.sqrt(Math.pow(point1.x - point2.x, 2)) + Math.pow(point1.y - point2.y, 2);
+        double distanceBetweenPoints = Math.sqrt(Math.pow(point1.x - point2.x, 2) + Math.pow(point1.y - point2.y, 2));
 
+        if (distanceBetweenPoints == 0 || distanceBetweenPoints > 2 * radius) {
+            return null;
+        }
         // Point halfway between the two points
         double point3X = (point1.x + point2.x) / 2;
         double point3Y = (point1.y + point2.y) / 2;
@@ -29,7 +32,6 @@ public class CircleCenterFrom2PointsAndRadius {
         double center2X = point3X - baseX;
         double center2Y = point3Y - baseY;
         Point center2 = new Point(center2X, center2Y);
-        return new Point[]{center1, center2};
+        return new Point[]{ center1, center2 };
     }
-
 }

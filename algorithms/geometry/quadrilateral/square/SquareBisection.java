@@ -1,4 +1,4 @@
-package algorithms.geometry.square;
+package algorithms.geometry.quadrilateral.square;
 
 /**
  * Created by Rene Argento on 28/03/20.
