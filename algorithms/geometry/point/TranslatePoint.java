@@ -11,5 +11,4 @@ public class TranslatePoint {
     public static Point translatePoint(Point point, Vector vector) {
         return new Point(point.x + vector.x, point.y + vector.y);
     }
-
 }

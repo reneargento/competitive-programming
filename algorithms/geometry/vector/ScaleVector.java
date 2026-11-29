@@ -10,5 +10,4 @@ public class ScaleVector {
     public static Vector scale(Vector vector, double size) {
         return new Vector(vector.x * size, vector.y * size);
     }
-
 }

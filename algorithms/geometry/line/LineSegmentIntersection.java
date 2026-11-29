@@ -6,7 +6,7 @@ package algorithms.geometry.line;
 // Gets the point of intersection between two line segments (if it exists)
 public class LineSegmentIntersection {
 
-    public class Point {
+    private static class Point {
         public double x, y;
 
         public Point(double x, double y) {
@@ -15,7 +15,7 @@ public class LineSegmentIntersection {
         }
     }
 
-    public class LineSegment {
+    private static class LineSegment {
         public Point start, end;
         public double slope, yIntercept;
 
@@ -44,21 +44,20 @@ public class LineSegmentIntersection {
         }
     }
 
+    private static final double EPSILON = 1E-9;
+
     // O(1) runtime
     // O(1) space
-    public Point intersection(Point start1, Point end1, Point start2, Point end2) {
-        LineSegment line1 = new LineSegment(start1, end1);
-        LineSegment line2 = new LineSegment(start2, end2);
-
+    private static Point intersection(LineSegment line1, LineSegment line2) {
         // Parallel lines only intercept if they have the same y-intercept (are the same line) and if the start or
         // the end of one line is within the other line.
         if (line1.slope == line2.slope) { // Parallel lines
             if (line1.yIntercept != line2.yIntercept) return null;
 
-            if (isBetween(start1, start2, end1)) return start2;
-            if (isBetween(start1, end2, end1)) return end2;
-            if (isBetween(start2, start1, end2)) return start1;
-            if (isBetween(start2, end1, end2)) return end1;
+            if (isBetween(line1.start, line2.start, line1.end)) return line2.start;
+            if (isBetween(line1.start, line2.end, line1.end)) return line2.end;
+            if (isBetween(line2.start, line1.start, line2.end)) return line1.start;
+            if (isBetween(line2.start, line1.end, line2.end)) return line1.end;
             return null;
         }
 
@@ -76,22 +75,19 @@ public class LineSegmentIntersection {
         Point intersection = new Point(xIntersection, yIntersection);
 
         // Check if intersection point is within both line segments
-        if (isBetween(start1, intersection, end1) && isBetween(start2, intersection, end2)) {
+        if (isBetween(line1.start, intersection, line1.end) && isBetween(line2.start, intersection, line2.end)) {
             return intersection;
         }
         return null;
     }
 
-    // Checks if middle is between start and end
-    private boolean isBetween(double start, double middle, double end) {
-        if (start > end) {
-            return end <= middle && middle <= start;
-        } else {
-            return start <= middle && middle <= end;
-        }
+    private static boolean isBetween(Point start, Point middle, Point end) {
+        return isBetween(start.x, middle.x, end.x) && isBetween(start.y, middle.y, end.y);
     }
 
-    private boolean isBetween(Point start, Point middle, Point end) {
-        return isBetween(start.x, middle.x, end.x) && isBetween(start.y, middle.y, end.y);
+    // Checks if middle is between start and end
+    private static boolean isBetween(double start, double middle, double end) {
+        return middle >= Math.min(start, end) - EPSILON &&
+                middle <= Math.max(start, end) + EPSILON;
     }
 }
