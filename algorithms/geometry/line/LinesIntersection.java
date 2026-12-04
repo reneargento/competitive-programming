@@ -26,9 +26,9 @@ public class LinesIntersection {
 
         // Special case: test for vertical line to avoid division by zero
         if (Math.abs(line1.b) > EPSILON) {
-            pointY = -(line1.a * pointX + line1.c);
+            pointY = -(line1.a * pointX + line1.c) / line1.b;
         } else {
-            pointY = -(line2.a * pointX + line2.c);
+            pointY = -(line2.a * pointX + line2.c) / line1.b;
         }
         return new Point(pointX, pointY);
     }

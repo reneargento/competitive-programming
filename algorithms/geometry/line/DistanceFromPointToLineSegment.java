@@ -1,4 +1,4 @@
-package algorithms.geometry;
+package algorithms.geometry.line;
 
 import algorithms.geometry.point.DistanceBetweenPoints;
 import algorithms.geometry.vector.DotProduct;

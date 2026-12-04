@@ -1,4 +1,4 @@
-package algorithms.geometry;
+package algorithms.geometry.line;
 
 import algorithms.geometry.point.DistanceBetweenPoints;
 import algorithms.geometry.point.TranslatePoint;
@@ -31,7 +31,7 @@ public class DistanceFromPointToLine {
     // Based on https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_line
     // Line given as 2 points
     public static double distanceFromPointToLine(int px, int py, int x1, int y1, int x2, int y2) {
-        double numerator = Math.abs( (y2 - y1) * px
+        double numerator = Math.abs((y2 - y1) * px
                 - (x2 - x1) * py
                 + x2 * y1
                 - y2 * x1 );

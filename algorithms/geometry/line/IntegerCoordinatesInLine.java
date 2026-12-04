@@ -1,4 +1,4 @@
-package algorithms.geometry;
+package algorithms.geometry.line;
 
 /**
  * Created by Rene Argento on 26/12/17.

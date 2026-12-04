@@ -1,6 +1,6 @@
 package algorithms.geometry.polygon;
 
-import algorithms.geometry.IsPointLeftToLine;
+import algorithms.geometry.line.IsPointLeftToLine;
 import datastructures.geometry.Point;
 
 /**

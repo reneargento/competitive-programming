@@ -1,6 +1,6 @@
 package algorithms.geometry.point;
 
-import algorithms.geometry.IsPointLeftToLine;
+import algorithms.geometry.line.IsPointLeftToLine;
 
 import java.awt.*;
 
