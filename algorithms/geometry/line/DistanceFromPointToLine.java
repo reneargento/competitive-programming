@@ -29,13 +29,12 @@ public class DistanceFromPointToLine {
 
     // Method 2
     // Based on https://en.wikipedia.org/wiki/Distance_from_a_point_to_a_line
-    // Line given as 2 points
-    public static double distanceFromPointToLine(int px, int py, int x1, int y1, int x2, int y2) {
-        double numerator = Math.abs((y2 - y1) * px
-                - (x2 - x1) * py
-                + x2 * y1
-                - y2 * x1 );
-        double denominator = Math.sqrt(Math.pow(y2 - y1, 2) + Math.pow(x2 - x1, 2));
+    private static double distanceFromPointToLine2(Point point, Point linePoint1, Point linePoint2) {
+        double numerator = Math.abs((linePoint2.y - linePoint1.y) * point.x
+                - (linePoint2.x - linePoint1.x) * point.y
+                + linePoint2.x * linePoint1.y
+                - linePoint2.y * linePoint1.x);
+        double denominator = Math.sqrt(Math.pow(linePoint2.y - linePoint1.y, 2) + Math.pow(linePoint2.x - linePoint1.x, 2));
         return numerator / denominator;
     }
 }

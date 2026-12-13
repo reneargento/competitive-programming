@@ -10,7 +10,7 @@ import datastructures.geometry.Point;
 public class CircleCenterFrom2PointsAndRadius {
 
     // There are 2 possible circle centers
-    public static Point[] circleCenterFrom2PointsAndRadius(Point point1, Point point2, double radius) {
+    private static Point[] circleCenterFrom2PointsAndRadius(Point point1, Point point2, double radius) {
         double distanceBetweenPoints = Math.sqrt(Math.pow(point1.x - point2.x, 2) + Math.pow(point1.y - point2.y, 2));
 
         if (distanceBetweenPoints == 0 || distanceBetweenPoints > 2 * radius) {

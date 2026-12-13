@@ -6,8 +6,11 @@ package algorithms.geometry.circle;
 public class SectorArea {
 
     // Sector area = PI * r^2 * angle / 360
-    public static double sectorArea(double angle, double radius) {
+    public static double sectorAreaGivenAngleDegrees(double angle, double radius) {
         return Math.PI * radius * radius * angle / 360.0;
     }
 
+    private static double sectorAreaGivenAngleRadians(double angle, double radius) {
+        return radius * radius * angle / 2.0;
+    }
 }

@@ -10,7 +10,7 @@ public class DiameterCircumferenceArea {
         return 2 * Math.PI * radius;
     }
 
-    private static double getArea(double radius) {
+    private static double getCircleArea(double radius) {
         return Math.PI * radius * radius;
     }
 }
